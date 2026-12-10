@@ -9,6 +9,7 @@ pipeline {
     environment {
         DOCKER_REPO = 'chiranjivisk04/fibonacci'
         DOCKER = '/Users/chiranjivis/.docker/bin/docker'
+        PATH = "/Users/chiranjivis/.docker/bin:${env.PATH}"
     }
 
     stages {
@@ -26,7 +27,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh '$DOCKER build -t $DOCKER_REPO:$BUILD_NUMBER .'
+                sh '"$DOCKER" build -t "$DOCKER_REPO:$BUILD_NUMBER" .'
             }
         }
 
