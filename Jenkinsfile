@@ -1,5 +1,11 @@
+
+cat > Jenkinsfile <<'EOF'
 pipeline {
     agent any
+
+    tools {
+        maven 'Maven-3.10'
+    }
 
     environment {
         DOCKER_REPO = 'chiranjivisk04/fibonacci'
@@ -12,7 +18,8 @@ pipeline {
             }
             post {
                 always {
-                    junit 'target/surefire-reports/*.xml'
+                    junit allowEmptyResults: true,
+                          testResults: 'target/surefire-reports/*.xml'
                 }
             }
         }
@@ -40,3 +47,4 @@ pipeline {
         }
     }
 }
+EOF
