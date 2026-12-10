@@ -8,6 +8,7 @@ pipeline {
 
     environment {
         DOCKER_REPO = 'chiranjivisk04/fibonacci'
+        DOCKER = '/Users/chiranjivis/.docker/bin/docker'
     }
 
     stages {
@@ -25,7 +26,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t $DOCKER_REPO:$BUILD_NUMBER .'
+                sh '$DOCKER build -t $DOCKER_REPO:$BUILD_NUMBER .'
             }
         }
 
@@ -37,9 +38,9 @@ pipeline {
                     passwordVariable: 'DOCKER_PASSWORD'
                 )]) {
                     sh '''
-                        echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
-                        docker push "$DOCKER_REPO:$BUILD_NUMBER"
-                        docker logout
+                        echo "$DOCKER_PASSWORD" | "$DOCKER" login -u "$DOCKER_USERNAME" --password-stdin
+                        "$DOCKER" push "$DOCKER_REPO:$BUILD_NUMBER"
+                        "$DOCKER" logout
                     '''
                 }
             }
